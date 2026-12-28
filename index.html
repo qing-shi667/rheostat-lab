@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="滑动变阻器虚拟仿真：调节滑片和接线端，观察电流、电阻与灯泡亮度。">
+  <title>滑动变阻器实验室</title>
+  <link rel="stylesheet" href="rheostat.css">
+  <script src="rheostat.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">▰</span><span>滑动变阻器实验室<small>RHEOSTAT LAB</small></span></a><nav aria-label="页面导航"><a href="#stage-title">实验台</a><a href="#observations-title">实验记录</a><a href="#principle">实验原理</a></nav><span class="online">● 在线仿真</span></header>
+    <main>
+      <section class="hero"><div><p class="eyebrow">INTERACTIVE CIRCUIT SIMULATION</p><h1>滑动变阻器<span>实验室</span></h1><p>移动滑片、改变接线方式，观察电阻如何控制电流与灯泡亮度。</p></div><div class="hero-number">02 <small>/ ELECTRICITY</small></div></section>
+      <div class="layout">
+        <div class="main-column">
+          <section class="card stage-card" aria-labelledby="stage-title"><div class="card-head"><div><small>01 / EXPERIMENT BENCH</small><h2 id="stage-title">虚拟实验台</h2></div><span id="circuit-status" class="status">● 电路接通</span></div>
+            <div class="stage" id="stage">
+              <div class="stage-grid" aria-hidden="true"></div>
+              <div class="circuit-wire top-wire" aria-hidden="true"></div><div class="circuit-wire left-wire" aria-hidden="true"></div><div class="circuit-wire right-wire" aria-hidden="true"></div><div class="circuit-wire bottom-left" aria-hidden="true"></div><div class="circuit-wire bottom-right" aria-hidden="true"></div>
+              <div class="battery" aria-label="直流电源"><span>＋</span><i></i><b id="battery-label">6.0 V</b><i></i><span>－</span></div>
+              <div class="lamp" id="lamp" role="img" aria-label="灯泡亮度 17%"><div class="lamp-glow"></div><div class="lamp-bulb"><span class="filament">✕</span></div><div class="lamp-base"></div><small>小灯泡</small></div>
+              <div class="switch-area"><button id="switch" class="switch on" type="button" aria-pressed="true" aria-label="断开开关"><span class="switch-arm"></span><span class="switch-contact"></span></button><span>开关</span></div>
+              <div class="rheostat" aria-label="滑动变阻器示意图"><div class="rheostat-title">滑动变阻器 <span id="resistor-value">10.0 Ω</span></div><div class="terminal terminal-a"><b>A</b><i></i></div><div class="terminal terminal-b"><b>B</b><i></i></div><div class="resistor-track"><span class="coil"></span><span class="active-track" id="active-track"></span></div><div class="slider" id="slider-visual"><span class="slider-stem"></span><span class="slider-knob">C</span></div><div class="rheostat-scale"><span>A · 0%</span><span>B · 100%</span></div></div>
+              <div class="stage-note">理想串联电路 · 拖动滑片 C 或使用下方滑块</div>
+            </div>
+            <div class="stage-footer"><span><i class="legend battery-legend"></i> 电源</span><span><i class="legend lamp-legend"></i> 灯泡</span><span><i class="legend resistor-legend"></i> 变阻器</span><button id="reset" type="button" class="quiet">↺ 重置实验</button></div>
+          </section>
+          <section class="card readouts" aria-labelledby="readouts-title"><div class="card-head"><div><small>LIVE MEASUREMENTS</small><h2 id="readouts-title">实时测量</h2></div><span class="subtle">SI 单位</span></div><div class="metric-grid"><article><span class="metric-symbol">R</span><span>接入电阻</span><strong><b id="r-value">10.0</b><small>Ω</small></strong><p id="r-hint">接 A、C 两端</p></article><article class="accent"><span class="metric-symbol">I</span><span>电路电流</span><strong><b id="i-value">0.273</b><small>A</small></strong><p>I = U / R<sub>总</sub></p></article><article><span class="metric-symbol">U</span><span>灯泡电压</span><strong><b id="lamp-voltage">3.27</b><small>V</small></strong><p>U<sub>灯</sub> = IR<sub>灯</sub></p></article><article><span class="metric-symbol">P</span><span>灯泡功率</span><strong><b id="power-value">0.89</b><small>W</small></strong><p>P = I²R<sub>灯</sub></p></article></div></section>
+          <section class="card observations" aria-labelledby="observations-title"><div class="card-head"><div><small>02 / OBSERVATION LOG</small><h2 id="observations-title">实验记录</h2></div><div class="record-buttons"><button id="clear-records" class="quiet" type="button" disabled>清空</button><button id="export-records" class="outline" type="button" disabled>↓ 导出 CSV</button></div></div><p class="subtle">每次只改变一个条件，保存读数以比较规律。</p><div class="table-wrap"><table><caption class="sr-only">变阻器实验记录</caption><thead><tr><th scope="col">序号</th><th scope="col">接线方式</th><th scope="col">滑片位置</th><th scope="col">接入电阻</th><th scope="col">电流</th><th scope="col">灯泡功率</th><th scope="col">开关</th></tr></thead><tbody id="records-body"><tr class="empty"><td colspan="7">暂无数据，调节滑片后点击“记录本次数据”</td></tr></tbody></table></div><div class="record-footer"><span id="record-count">共 0 组数据</span><button id="record" class="soft" type="button">＋ 记录本次数据</button></div></section>
+        </div>
+        <aside class="side-column"><section class="card controls" aria-labelledby="controls-title"><div class="card-head"><div><small>SETUP / PARAMETERS</small><h2 id="controls-title">实验设置</h2></div><span class="settings-mark">☷</span></div>
+          <div class="control"><div class="control-label"><label for="position">滑片 C 的位置</label><output id="position-output" for="position">50%</output></div><input type="range" id="position" min="0" max="100" step="1" value="50"><div class="range-ends"><span>靠近 A</span><span>靠近 B</span></div></div>
+          <fieldset class="control connection"><legend>接线方式</legend><label><input type="radio" name="connection" value="ac" checked><span><b>A + C</b><small>左端与滑片</small></span></label><label><input type="radio" name="connection" value="bc"><span><b>B + C</b><small>右端与滑片</small></span></label><label><input type="radio" name="connection" value="ab"><span><b>A + B</b><small>只接两固定端</small></span></label></fieldset>
+          <div class="control"><div class="control-label"><label for="voltage">电源电压</label><output id="voltage-output" for="voltage">6.0 V</output></div><input type="range" id="voltage" min="1" max="12" step="0.5" value="6"><div class="range-ends"><span>1 V</span><span>12 V</span></div></div>
+          <div class="control"><div class="control-label"><label for="max-resistance">变阻器最大电阻</label><output id="max-output" for="max-resistance">20 Ω</output></div><input type="range" id="max-resistance" min="5" max="50" step="5" value="20"><div class="range-ends"><span>5 Ω</span><span>50 Ω</span></div></div>
+          <div class="formula"><span>Ω</span><div><strong>串联电路模型</strong><small>R<sub>总</sub> = R<sub>灯</sub> + R<sub>接入</sub></small></div><b id="total-value">22.0 Ω</b></div>
+        </section><section class="card chart-card"><div class="card-head"><div><small>DATA / COMPARISON</small><h2>电阻与电流</h2></div><span class="subtle">实时曲线</span></div><p class="subtle">固定当前电源电压与最大电阻，比较不同滑片位置。</p><svg id="curve" viewBox="0 0 360 190" role="img" aria-label="滑片位置与电路电流关系图"><title>滑片位置与电路电流关系图</title><g id="curve-grid"></g><path id="curve-path" fill="none" stroke="#1e594c" stroke-width="3" stroke-linecap="round"></path><circle id="curve-point" r="5" fill="#d4a85c"></circle></svg><div class="chart-legend"><span>● 当前读数</span><span>滑片位置 →</span></div></section><div class="tip"><strong>✳ 探究提示</strong><p>选 A + C 时，滑片向 B 移动，接入电阻增大；选 B + C 时变化相反。只接 A + B 时，移动滑片不会改变电阻。</p></div></aside>
+      </div>
+      <section class="principle" id="principle"><p class="eyebrow">03 / EXPERIMENT PRINCIPLE</p><h2>用电阻，调节电流</h2><div class="principle-grid"><div class="equation"><small>欧姆定律</small><strong>I = U / (R<sub>灯</sub> + R<sub>接入</sub>)</strong><span>灯泡功率 P = I²R<sub>灯</sub></span></div><div class="facts"><p><b>01</b><span><strong>接入一固定端和滑片</strong><br>改变滑片位置，就改变有效电阻丝长度和接入电阻。</span></p><p><b>02</b><span><strong>接入两固定端</strong><br>整段电阻丝接入电路，滑片位置不再影响电流。</span></p></div></div><div class="model-note"><b>模型说明</b> 电源、导线、开关和电表按理想器件处理；灯泡电阻固定为 12 Ω。灯泡亮度以计算功率近似显示，不模拟灯丝随温度变化，也不替代真实电路安全操作。</div></section>
+    </main><footer><span>物理实验室 · 探索看得见的规律</span><span>LEARN BY DOING ✳</span></footer>
+  </div>
+</body>
+</html>
